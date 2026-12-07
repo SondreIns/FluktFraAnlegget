@@ -1,4 +1,5 @@
-﻿using FluktFraAnlegget.Items;
+﻿using FluktFraAnlegget.Area;
+using FluktFraAnlegget.Items;
 
 namespace FluktFraAnlegget;
 
@@ -13,6 +14,11 @@ class Program
         invTest.Add(test2);
         foreach(string n in invTest.GetAllItems()) Console.WriteLine(n);
 
+        Map testMap = new Map();
+        string[] room = testMap.CurrentLocation.GetRoomDescription();
+        ConsolePlus.WriteLine(room[0], ConsoleColor.Yellow);
+        ConsolePlus.WriteLine(room[1], ConsoleColor.Green);
+        ConsolePlus.WriteLine(room[2], ConsoleColor.Cyan);
 
         Console.WriteLine("End of program");
         Console.ReadKey();
