@@ -35,4 +35,12 @@ public static class ControlInterface
 
         // 0 = invalid command
     }
+
+    // vert brukt til å liste både ting ein kan plukka opp (take), ka ein kan bruka ting på (use), og kor ein kan gå (move)
+    public static int ListOptions(Func<int, int> type)
+    {
+
+
+        return 0;
+    }
 }

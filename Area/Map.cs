@@ -13,21 +13,38 @@ public class Map
         _locations = [
             // Storage ID 0
             new Location("Storage", "A sparsely lit room covered in cardboard boxes and various papers. Shelves line the walls, mostly empty exept for the occasional box",
-            [new Item("Burger", "tiny burger"), new Item("smartphone", "wtf is this shit")]),
+            [new Item("Rock", "A loose rock, once a part of the surrounding wall.")]),
             // Lobby ID 1
             new Location("Lobby", "dummy description"),
             // Generator room ID 2
-            new Location("Generator room", "scrediption")
+            new Location("Generator room", "scrediption"),
+            // Laboratory room ID 3
+            new Location("Laboratory", "A derelict lab, littered with overturned tables and glass beakers"),
+            // Closet room ID 4
+            new Location("Supply closet", "A cramped supply closet, seemingly raided", 
+            [new Item("Key", "An old and rusted key.")])
         ];
 
         // Connections for storage: Lobby(id 1)
-        _locations[0].SetConnections(new Dictionary<Location, bool>() {{_locations[1], true}});
+        _locations[0].SetConnections(new Dictionary<Location, bool>() 
+        {
+            {_locations[1], true}
+        });
 
-        // Connections for lobby: Storage(id 0), generator room (id 2)
+        // Connections for lobby: Storage(id 0), generator room (id 2), laboratory (id 3)
         _locations[1].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[0], true},
             {_locations[2], false}
+        });
+        
+        // Connections for generator room:
+        
+        // Conenctions for laboratory: Lobby(id 1), supply closet (id 4)
+        _locations[3].SetConnections(new Dictionary<Location, bool>()
+        {
+            {_locations[1], true},
+            {_locations[4], false}
         });
         // Sett current location til startrommet
         CurrentLocation = _locations[0];

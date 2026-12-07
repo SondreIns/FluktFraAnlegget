@@ -6,7 +6,9 @@
 
 **items**
 - a note with hints, player starts with this
-- keycard to generator room
+- key to generator room
+- keycard to entry hall
+- a rock or something in storage, for breaking glass
 
 
 **connections**
@@ -14,3 +16,9 @@
         - Lobby
     *lobby*
         - Storage
+
+**progression**
+start in storage
+go to lobby
+door to final room requires power and keycard
+generator room is locked
