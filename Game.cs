@@ -20,6 +20,10 @@ public class Game
 
     private void Run()
     {
-        // Loop until finished
+        bool running = true;
+        while(running)
+        {
+            // Loop until finished
+        }
     }
 }

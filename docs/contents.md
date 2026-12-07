@@ -5,6 +5,7 @@
 - entry hall (exit)
 
 **items**
+- a note with hints, player starts with this
 - keycard to generator room
 
 
