@@ -1,4 +1,5 @@
-﻿using FluktFraAnlegget.Area;
+﻿using FluktFraAnlegget.Interface;
+using FluktFraAnlegget.Area;
 using FluktFraAnlegget.Items;
 
 namespace FluktFraAnlegget;
@@ -19,6 +20,10 @@ class Program
         ConsolePlus.WriteLine(room[0], ConsoleColor.Yellow);
         ConsolePlus.WriteLine(room[1], ConsoleColor.Green);
         ConsolePlus.WriteLine(room[2], ConsoleColor.Cyan);
+
+        Game game = new Game(testMap);
+        game.Start();
+
 
         Console.WriteLine("End of program");
         Console.ReadKey();

@@ -1,4 +1,4 @@
-namespace FluktFraAnlegget;
+namespace FluktFraAnlegget.Interface;
 
 public static class ConsolePlus
 {
