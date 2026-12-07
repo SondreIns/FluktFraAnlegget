@@ -1,9 +1,19 @@
-﻿namespace FluktFraAnlegget;
+﻿using FluktFraAnlegget.Items;
+
+namespace FluktFraAnlegget;
 
 class Program
 {
     static void Main(string[] args)
     {
+        Inventory invTest = new Inventory();
+        Item test1 = new Item("bbbbbb");
+        Item test2 = new Item("aaaaaaa");
+        invTest.Add(test1);
+        invTest.Add(test2);
+        foreach(string n in invTest.GetAllItems()) Console.WriteLine(n);
+
+
         Console.WriteLine("End of program");
         Console.ReadKey();
     }
