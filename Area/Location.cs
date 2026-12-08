@@ -7,11 +7,11 @@ public class Location
     public string Name { get; }
     public string Description { get; private set; }
     public string? LockedMessage { get; private set; }
+    public int ItemIdToUnlock { get; private set; }
 
     private List<Item> _itemsInRoom;
     private Dictionary<Location, bool> _connections;
     
-
     public Location(string name, string description, Item[] itemsInRoom)
     {
         Name = name;
@@ -33,12 +33,12 @@ public class Location
     {
         _connections = connections;
     }
-    
-    // Dersom døra er låst, inkluder melding om kvifor
-    public void SetConnections(Dictionary<Location, bool> connections, string lockedMessage)
+
+    // Indikerar kva objet som trengst for å opna ei dør, samt ein beskrivelse av døra for hint
+    public void SetLock(string message, int itemIdToUnlock)
     {
-        _connections = connections;
-        LockedMessage = lockedMessage;
+        LockedMessage = message;
+        ItemIdToUnlock = itemIdToUnlock;
     }
 
     // Full beskrivelse av rom, inkl. ting ein kan finna. 

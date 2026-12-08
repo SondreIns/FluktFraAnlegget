@@ -13,7 +13,7 @@ public class Map
         _locations = [
             // Storage ID 0
             new Location("Storage", "A sparsely lit room covered in cardboard boxes and various papers. Shelves line the walls, mostly empty exept for the occasional box",
-            [new Item("Rock", "A loose rock, once a part of the surrounding wall.")]),
+            [new Item("Rock", "A loose rock, once a part of the surrounding wall.", 0)]),
             // Lobby ID 1
             new Location("Lobby", "dummy description"),
             // Generator room ID 2
@@ -22,7 +22,7 @@ public class Map
             new Location("Laboratory", "A derelict lab, littered with overturned tables and glass beakers"),
             // Closet room ID 4
             new Location("Supply closet", "A cramped supply closet, seemingly raided", 
-            [new Item("Key", "An old and rusted key.")])
+            [new Item("Key", "An old and rusted key.", 1)])
         ];
 
         // Connections for storage: Lobby(id 1)
@@ -49,8 +49,9 @@ public class Map
         {
             {_locations[1], true},
             {_locations[4], false}
-        }, 
-        "The lock appears to be old and rusted.");
+        });
+        _locations[3].SetLock("The lock appears to be old and rusted", 0);
+
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
     }
