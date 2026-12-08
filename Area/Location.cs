@@ -6,6 +6,7 @@ public class Location
 {
     public string Name { get; }
     public string Description { get; private set; }
+    public string? LockedMessage { get; private set; }
 
     private List<Item> _itemsInRoom;
     private Dictionary<Location, bool> _connections;
@@ -31,6 +32,13 @@ public class Location
     public void SetConnections(Dictionary<Location, bool> connections)
     {
         _connections = connections;
+    }
+    
+    // Dersom døra er låst, inkluder melding om kvifor
+    public void SetConnections(Dictionary<Location, bool> connections, string lockedMessage)
+    {
+        _connections = connections;
+        LockedMessage = lockedMessage;
     }
 
     // Full beskrivelse av rom, inkl. ting ein kan finna. 

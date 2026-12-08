@@ -38,14 +38,19 @@ public class Map
             {_locations[2], false}
         });
         
-        // Connections for generator room:
-        
+        // Connections for generator room: lobby ( id 1)
+        _locations[2].SetConnections(new Dictionary<Location, bool>()
+        {
+            {_locations[1], false}
+        });
+
         // Conenctions for laboratory: Lobby(id 1), supply closet (id 4)
         _locations[3].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[1], true},
             {_locations[4], false}
-        });
+        }, 
+        "The lock appears to be old and rusted.");
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
     }

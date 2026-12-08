@@ -37,9 +37,13 @@ public static class ControlInterface
     }
 
     // vert brukt til å liste både ting ein kan plukka opp (take), ka ein kan bruka ting på (use), og kor ein kan gå (move)
-    public static int ListOptions(Func<int, int> type)
+    public static int ListOptions(string inputDescription, string[] choices)
     {
-
+        ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);
+        for (int i = 0; i < choices.Length; i++)
+        {
+            Console.WriteLine(choices[i]);
+        }
 
         return 0;
     }
