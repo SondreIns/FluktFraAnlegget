@@ -21,4 +21,16 @@ public class Serializer
 
         return true;
     }
+
+    private string[] SerializeData(Game game)
+    {
+        /*
+        Treng følgande data:
+        -current location
+        -items in inventory
+        -items removed from rooms
+        - door status
+        */
+        return [];
+    }
 }

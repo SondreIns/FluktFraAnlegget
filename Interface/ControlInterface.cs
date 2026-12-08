@@ -12,7 +12,7 @@ public static class ControlInterface
         ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);
         string input = ConsolePlus.ReadLine(ConsoleColor.White);
 
-        switch(input.ToUpper())
+        switch (input.ToUpper())
         {
             case "LOOK":
                 return 1;
@@ -49,8 +49,23 @@ public static class ControlInterface
         }
 
         string? input = ConsolePlus.ReadLine(ConsoleColor.Yellow);
-        if(choices.Contains(input.ToUpper())) return choices.IndexOf(input.ToUpper());
+        if (choices.Contains(input.ToUpper())) return choices.IndexOf(input.ToUpper());
 
         return choices.Length;
+    }
+
+    public static void ListAllCommands()
+    {
+        // Alternerar fargar for lett visuell separasjon mellom kommandoane
+        ConsolePlus.WriteLine("Full list of commands:", ConsoleColor.Yellow);
+        ConsolePlus.WriteLine("- LOOK", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- MOVE", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- TAKE", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- INVENTORY", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- USE", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- SAVE", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- LOAD", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- HELP", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- QUIT", ConsoleColor.Green);
     }
 }

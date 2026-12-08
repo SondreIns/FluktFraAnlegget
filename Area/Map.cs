@@ -6,6 +6,7 @@ public class Map
 {
     private List<Location> _locations;
     public Location CurrentLocation { get; private set; }
+    public List<Location> Locations => _locations.ToList();
 
     // Ganske svær constructor. Burde kanskje separert dette ut i fleire metodar for å gjera ting meir oversiktleg
     public Map()
@@ -77,10 +78,17 @@ public class Map
         CurrentLocation = _locations[0];
     }
 
+    public void LoadState(List<Location> locations)
+    {
+        _locations = locations.ToList();
+    }
+
+    // Bytt rom
     public void Move(Location location)
     {
         CurrentLocation = location;
     }
 
-    public Location GetExit() => _locations[5];
+    // Hent exit, både for å sjekka om den har straum eller ikkje, samt for å sjekka om spelaren har vunne
+    public Location GetExit() => _locations.First(l => l.Name.Equals("Entry hall"));
 }
