@@ -23,43 +23,54 @@ public class Map
             [new Item("KeyCard", "A faded keycard", 3)]),
             // Closet room ID 4
             new Location("Supply closet", "A cramped supply closet, seemingly raided", 
-            [new Item("Key", "An old and rusted key.", 2)])
+            [new Item("Key", "An old and rusted key.", 2)]),
+            // Entry hall ID 5
+            new Location("Entry hall", "The entry hall. The exit is in sight!")
         ];
 
-        // Connections for storage: Lobby(id 1)
+        // STORAGE: Lobby(id 1)
         _locations[0].SetConnections(new Dictionary<Location, bool>() 
         {
             {_locations[1], true}
         });
 
-        // Connections for lobby: Storage(id 0), generator room (id 2), laboratory (id 3)
+        // LOBBY: Storage(id 0), generator room (id 2), laboratory (id 3)
         _locations[1].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[0], true},
             {_locations[2], false},
-            {_locations[3], true}
+            {_locations[3], true},
+            {_locations[5], false}
         });
         
-        // Connections for generator room: lobby ( id 1)
+        // GENERATOR ROOM: lobby ( id 1)
         _locations[2].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[1], false}
         });
         _locations[2].SetLock("A key is needed", 2);
 
-        // Conenctions for laboratory: Lobby(id 1), supply closet (id 4)
+        // LAB: Lobby(id 1), supply closet (id 4)
         _locations[3].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[1], true},
             {_locations[4], false}
         });
 
-        // Connections for supply closet: Laboratory (id 3)
+        // SUPPLY CLOSET: Laboratory (id 3)
         _locations[4].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[3], true}
         });
         _locations[4].SetLock("The lock appears to be old and rusted", 1);
+        
+        // ENTRY HALL
+        _locations[5].SetConnections(new Dictionary<Location, bool>()
+        {
+           {_locations[1], true} 
+        });
+        _locations[5].SetLock("A keycard is needed", 3);
+        _locations[5].Powered = false;
 
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
@@ -69,4 +80,6 @@ public class Map
     {
         CurrentLocation = location;
     }
+
+    public Location GetExit => _locations[5];
 }

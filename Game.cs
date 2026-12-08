@@ -1,14 +1,15 @@
 using FluktFraAnlegget.Interface;
 using FluktFraAnlegget.Area;
 using FluktFraAnlegget.Items;
-using System.Runtime.InteropServices;
 
 namespace FluktFraAnlegget;
 
 public class Game
 {
-    public readonly Map Map;
+    public Map Map { get; private set; }
     public Inventory Inventory { get; private set; }
+
+    private readonly Serializer _serializer;
 
     private bool _isRunning = true;
 
@@ -16,6 +17,7 @@ public class Game
     {
         Map = map;
         Inventory = new Inventory();
+        _serializer = new Serializer();
     }
 
     public void Start()
@@ -63,6 +65,13 @@ public class Game
                 break;
             case 5:
                 UseItem();
+                break;
+            case 6:
+                _serializer.Save(this);
+                break;
+            case 7:
+                if(_serializer.Load(this))
+                    _isRunning = false;
                 break;
             case 8:
                 Help();
@@ -160,7 +169,7 @@ public class Game
     // begynnar å verte svært mykje koderepetisjon no...
     private void UseItem()
     {
-        if(Inventory.GetAllItems().Length == 0)
+        if(Inventory.GetAllItems().Length == 0 && !Map.CurrentLocation.Name.Equals("Generator room"))
         {
             ConsolePlus.WriteLine("You have no items you can use", ConsoleColor.Red);
             return;
@@ -168,13 +177,45 @@ public class Game
 
         List<string> itemsInInventory = new();
 
-        foreach(Item item in Inventory.GetAllItems())
+        bool powerToggle = false;
+        if (Map.CurrentLocation.Name.Equals("Generator room"))
+        {
+            itemsInInventory.Add("POWER TOGGLE");
+            powerToggle = true;
+        }
+
+        foreach (Item item in Inventory.GetAllItems())
         {
             itemsInInventory.Add(item.Name.ToUpper());
         }
 
         int itemToUse = ControlInterface.ListOptions("Use which item?", itemsInInventory.ToArray());
-        if(itemToUse == Inventory.GetAllItems().Length)
+
+        // Lat implementering av power toggle, måtte skreve om mykje dersom eg skulle gjort det "riktig"
+        // Masse masse problemer med denna implementeringen
+        if(itemToUse == 0 && powerToggle)
+        {
+            if(itemsInInventory[itemToUse].ToUpper().Equals("POWER TOGGLE"))
+            {
+                if(Map.GetExit.Powered)
+                {
+                    ConsolePlus.WriteLine("Power has been shut off", ConsoleColor.Cyan);
+                    Map.GetExit.Powered = false;
+                }
+                else
+                {
+                    ConsolePlus.WriteLine("Power has been turned on", ConsoleColor.Cyan);
+                    Map.GetExit.Powered = true;
+                }
+
+                return;
+            }
+        }
+        if(powerToggle) itemsInInventory.RemoveAt(0);
+
+        //-----------------------------------------------------------------------------
+
+        if(itemToUse == itemsInInventory.Count)
         {
             ConsolePlus.WriteLine("No such item", ConsoleColor.Red);
         }
@@ -197,6 +238,26 @@ public class Game
                 List<Location> locations = Map.CurrentLocation.Connections.Keys.ToList();
                 if(locations[useOnWhat].ItemIdToUnlock == Inventory.GetItem(itemToUse).ItemID)
                 {
+                    // Power toggle latskap her og
+                    if(Inventory.GetItem(itemToUse).Name.Equals("KeyCard"))
+                    {
+                        if(locations[useOnWhat].Powered)
+                        {
+
+                            ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
+                            Map.CurrentLocation.Connections[locations[useOnWhat]] = true;
+                            Inventory.Remove(Inventory.GetItem(itemToUse));
+                            _isRunning = false;
+                            Win();
+                            return;
+                        }
+                        else
+                        {
+                            ConsolePlus.WriteLine("Nothing happened. The keycard reader seems to be unpowered", ConsoleColor.Red);
+                            return;
+                        }
+                    }
+
                     ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
                     Map.CurrentLocation.Connections[locations[useOnWhat]] = true;
                     Inventory.Remove(Inventory.GetItem(itemToUse));
@@ -223,5 +284,10 @@ public class Game
         ConsolePlus.WriteLine("- LOAD", ConsoleColor.Green);
         ConsolePlus.WriteLine("- HELP", ConsoleColor.Cyan);
         ConsolePlus.WriteLine("- QUIT", ConsoleColor.Green);
+    }
+
+    private void Win()
+    {
+        Console.WriteLine("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
     }
 }

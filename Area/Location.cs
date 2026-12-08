@@ -9,6 +9,7 @@ public class Location
     public string Description { get; private set; }
     public string LockedMessage { get; private set; } = string.Empty;
     public int ItemIdToUnlock { get; private set; }
+    public bool Powered { get; set; } = true;
 
     private List<Item> _itemsInRoom;
     public Dictionary<Location, bool> Connections { get; private set; }

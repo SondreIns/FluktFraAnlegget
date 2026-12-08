@@ -1,6 +1,24 @@
+using FluktFraAnlegget.Interface;
+
 namespace FluktFraAnlegget;
 
 public class Serializer
 {
-    // Saving and loading
+    private const string PATH = "save.txt";
+
+    public void Save(Game game)
+    {
+        
+    }
+
+    public bool Load(Game game)
+    {
+        if(!File.Exists(PATH))
+        {
+            ConsolePlus.WriteLine("No saved file found", ConsoleColor.Red);
+            return false;
+        }
+
+        return true;
+    }
 }
