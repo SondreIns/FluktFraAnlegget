@@ -13,17 +13,18 @@ public class Map
         _locations = [
             // Storage ID 0
             new Location("Storage", "A sparsely lit room covered in cardboard boxes and various papers. Shelves line the walls, mostly empty exept for the occasional box",
-            [new Item("Rock", "A loose rock, once a part of the surrounding wall.", 1)]),
+            [new Item("Rock", "A loose rock, once a part of the surrounding wall.", 1, true)]),
             // Lobby ID 1
             new Location("Lobby", "The main lobby of the structure, a mostly empty room serving as a crossroads to other sectors"),
             // Generator room ID 2
-            new Location("Generator room", "scrediption"),
+            new Location("Generator room", "A room with a generator and a power toggle for said generator",
+            [new Item("Power toggle", "A power toggle", 4, false)]),
             // Laboratory room ID 3
             new Location("Laboratory", "A derelict lab, littered with overturned tables and glass beakers",
-            [new Item("KeyCard", "A faded keycard", 3)]),
+            [new Item("KeyCard", "A faded keycard", 3, true)]),
             // Closet room ID 4
             new Location("Supply closet", "A cramped supply closet, seemingly raided", 
-            [new Item("Key", "An old and rusted key.", 2)]),
+            [new Item("Key", "An old and rusted key.", 2, true)]),
             // Entry hall ID 5
             new Location("Entry hall", "The entry hall. The exit is in sight!")
         ];
@@ -46,7 +47,7 @@ public class Map
         // GENERATOR ROOM: lobby ( id 1)
         _locations[2].SetConnections(new Dictionary<Location, bool>()
         {
-            {_locations[1], false}
+            {_locations[1], true}
         });
         _locations[2].SetLock("A key is needed", 2);
 
@@ -81,5 +82,5 @@ public class Map
         CurrentLocation = location;
     }
 
-    public Location GetExit => _locations[5];
+    public Location GetExit() => _locations[5];
 }

@@ -38,6 +38,13 @@ public class Game
             Console.WriteLine();
             int choice = ControlInterface.GetChoiceInput($"You are currently in {Map.CurrentLocation.Name}. What will you do?");
             EvaluateChoice(choice);
+
+            if (Map.CurrentLocation == Map.GetExit())
+            {
+                _isRunning = false;
+                Console.WriteLine("winner winenr wieinr erni");
+
+            }
         }
 
         ConsolePlus.WriteLine("DEBUG RUN END", ConsoleColor.Magenta);
@@ -146,6 +153,23 @@ public class Game
             else
             {
                 Item item = Map.CurrentLocation.GetAllItems()[itemToTake];
+                if(!item.CanPickup)
+                {
+                    // Svært dum implementering av power toggle, men sidan det er eit eingongstilfelle så går det greit. 
+                    if(Map.GetExit().Powered)
+                    {
+                        ConsolePlus.WriteLine("Power has been turned off", ConsoleColor.Green);
+                        Map.GetExit().Powered = false;
+                        return;
+
+                    }
+                    else
+                    {
+                        ConsolePlus.WriteLine("Power has been turned on", ConsoleColor.Green);
+                        Map.GetExit().Powered = true;
+                        return;
+                    }
+                }
                 Inventory.Add(item);
                 Map.CurrentLocation.TakeItem(item);
                 ConsolePlus.WriteLine($"Added {item.Name} to inventory", ConsoleColor.Green);
@@ -169,7 +193,7 @@ public class Game
     // begynnar å verte svært mykje koderepetisjon no...
     private void UseItem()
     {
-        if(Inventory.GetAllItems().Length == 0 && !Map.CurrentLocation.Name.Equals("Generator room"))
+        if(Inventory.GetAllItems().Length == 0)
         {
             ConsolePlus.WriteLine("You have no items you can use", ConsoleColor.Red);
             return;
@@ -177,43 +201,12 @@ public class Game
 
         List<string> itemsInInventory = new();
 
-        bool powerToggle = false;
-        if (Map.CurrentLocation.Name.Equals("Generator room"))
-        {
-            itemsInInventory.Add("POWER TOGGLE");
-            powerToggle = true;
-        }
-
         foreach (Item item in Inventory.GetAllItems())
         {
             itemsInInventory.Add(item.Name.ToUpper());
         }
 
         int itemToUse = ControlInterface.ListOptions("Use which item?", itemsInInventory.ToArray());
-
-        // Lat implementering av power toggle, måtte skreve om mykje dersom eg skulle gjort det "riktig"
-        // Masse masse problemer med denna implementeringen
-        if(itemToUse == 0 && powerToggle)
-        {
-            if(itemsInInventory[itemToUse].ToUpper().Equals("POWER TOGGLE"))
-            {
-                if(Map.GetExit.Powered)
-                {
-                    ConsolePlus.WriteLine("Power has been shut off", ConsoleColor.Cyan);
-                    Map.GetExit.Powered = false;
-                }
-                else
-                {
-                    ConsolePlus.WriteLine("Power has been turned on", ConsoleColor.Cyan);
-                    Map.GetExit.Powered = true;
-                }
-
-                return;
-            }
-        }
-        if(powerToggle) itemsInInventory.RemoveAt(0);
-
-        //-----------------------------------------------------------------------------
 
         if(itemToUse == itemsInInventory.Count)
         {
@@ -247,8 +240,6 @@ public class Game
                             ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
                             Map.CurrentLocation.Connections[locations[useOnWhat]] = true;
                             Inventory.Remove(Inventory.GetItem(itemToUse));
-                            _isRunning = false;
-                            Win();
                             return;
                         }
                         else
