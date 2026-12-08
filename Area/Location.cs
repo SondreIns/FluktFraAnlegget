@@ -46,23 +46,23 @@ public class Location
     public string[] GetRoomDescription()
     {
         string roomDescription = string.Empty;
-        roomDescription += Description + "\n";
+        roomDescription += Description;
         string numItems = string.Empty;
         if(_itemsInRoom.Count > 0)
         {
-            string num = _itemsInRoom.Count == 1 ? "A single item is found in this room: \n" : "A variety of items are found in this room: \n";
+            string num = _itemsInRoom.Count == 1 ? "A single item is found in this room:" : "A variety of items are found in this room:";
             numItems += num;
             foreach(Item item in _itemsInRoom)
             {
-                numItems += $"{item.Name}\n";
+                numItems += $"\n{item.Name}";
             }
         }
 
-        string numDoors = Connections.Count == 1 ? "One door can be found in this room:\n" : "A few doors can be found in this room:\n";
+        string numDoors = Connections.Count == 1 ? "One door can be found in this room:" : "A few doors can be found in this room:";
 
         foreach(Location room in Connections.Keys)
         {
-            numDoors += $"A door marked {room.Name}\n";
+            numDoors += $"\nA door marked {room.Name}";
         }
 
         return [roomDescription, numItems, numDoors];

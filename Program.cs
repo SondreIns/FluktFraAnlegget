@@ -13,6 +13,5 @@ class Program
 
 
         Console.WriteLine("End of program");
-        Console.ReadKey();
     }
 }

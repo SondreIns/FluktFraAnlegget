@@ -48,6 +48,9 @@ public class Game
             case 0:
                 ConsolePlus.WriteLine("Command not recognized", ConsoleColor.Red);
                 break;
+            case 1:
+                DescribeRoom();
+                break;
             case 2:
                 Move();
                 break;
@@ -58,7 +61,15 @@ public class Game
         }
     }
 
-    // 1 - MOVE
+    private void DescribeRoom()
+    {
+        string[] description = Map.CurrentLocation.GetRoomDescription();
+        ConsolePlus.WriteLine(description[0], ConsoleColor.Green);
+        ConsolePlus.WriteLine(description[1], ConsoleColor.Cyan);
+        ConsolePlus.WriteLine(description[2], ConsoleColor.Magenta);
+    }
+
+    // 2 - MOVE
     private void Move()
     {
         List<string> places = new();
