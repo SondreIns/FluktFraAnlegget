@@ -147,19 +147,65 @@ public class Game
     // 4 - INVENTORY
     private void ListInventory()
     {
-        ConsolePlus.WriteLine("---INVENTORY:---", ConsoleColor.Cyan);
-        foreach(string item in Inventory.GetAllItems())
+        ConsolePlus.WriteLine("-------INVENTORY-------", ConsoleColor.Cyan);
+        foreach(Item item in Inventory.GetAllItems())
         {
-            ConsolePlus.WriteLine(item, ConsoleColor.Green);
+            ConsolePlus.WriteLine("---" + item.Name + "---", ConsoleColor.Green);
+            ConsolePlus.WriteLine("-" + item.Description, ConsoleColor.DarkGreen);
+            Console.WriteLine();
         }
     }
 
     // 5 - USE
+    // begynnar å verte svært mykje koderepetisjon no...
     private void UseItem()
     {
         if(Inventory.GetAllItems().Length == 0)
         {
             ConsolePlus.WriteLine("You have no items you can use", ConsoleColor.Red);
+            return;
+        }
+
+        List<string> itemsInInventory = new();
+
+        foreach(Item item in Inventory.GetAllItems())
+        {
+            itemsInInventory.Add(item.Name.ToUpper());
+        }
+
+        int itemToUse = ControlInterface.ListOptions("Use which item?", itemsInInventory.ToArray());
+        if(itemToUse == Inventory.GetAllItems().Length)
+        {
+            ConsolePlus.WriteLine("No such item", ConsoleColor.Red);
+        }
+
+        else
+        {
+
+            List<string> places = new();
+            foreach (Location location in Map.CurrentLocation.Connections.Keys)
+            {
+                places.Add(location.Name.ToUpper());
+            }
+            int useOnWhat = ControlInterface.ListOptions($"Use {Inventory.GetAllItems()[itemToUse].Name} on what?", places.ToArray());
+            if(useOnWhat == places.Count)
+            {
+                ConsolePlus.WriteLine("No such door to use item on", ConsoleColor.Red);
+            }
+            else
+            {
+                List<Location> locations = Map.CurrentLocation.Connections.Keys.ToList();
+                if(locations[useOnWhat].ItemIdToUnlock == Inventory.GetItem(itemToUse).ItemID)
+                {
+                    ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
+                    Map.CurrentLocation.Connections[locations[useOnWhat]] = true;
+                    Inventory.Remove(Inventory.GetItem(itemToUse));
+                }
+                else
+                {
+                    ConsolePlus.WriteLine($"Cannot use {Inventory.GetItem(itemToUse).Name} on {locations[useOnWhat].Name}", ConsoleColor.Red);
+                }
+            }
         }
     }
 

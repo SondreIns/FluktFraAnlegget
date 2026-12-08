@@ -12,11 +12,18 @@ public class Inventory
     public void Add(Item item) => _items.Add(item);
     public void Remove(Item item) => _items.Remove(item);
 
-    public string[] GetAllItems()
+    public string[] GetAllItemNames()
     {
         if(_items.Count == 0) 
             return ["No items in inventory"];
 
         return _items.OrderBy(n => n.Name).Select((n, index) => $"{index + 1}) {n.Name}").ToArray();
     }
+
+    public Item[] GetAllItems()
+    {
+        return _items.ToArray();
+    }
+
+    public Item GetItem(int index) => _items[index];
 }
