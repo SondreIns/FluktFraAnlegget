@@ -1,6 +1,7 @@
 using FluktFraAnlegget.Interface;
 using FluktFraAnlegget.Area;
 using FluktFraAnlegget.Items;
+using System.Runtime.InteropServices;
 
 namespace FluktFraAnlegget;
 
@@ -54,6 +55,12 @@ public class Game
             case 2:
                 Move();
                 break;
+            case 3:
+                PickupItem();
+                break;
+            case 4:
+                ListInventory();
+                break;
             case 8:
                 Help();
                 break;
@@ -105,7 +112,42 @@ public class Game
                 }
             }
         }
-        
+    }
+
+    // 3 TAKE
+    // Brukar svært mykje ToUpper() for verifisering av input (slik at det er case-insensitive). Burde tenka på ein betre verifiseringsmåte
+    private void PickupItem()
+    {
+        if(Map.CurrentLocation.GetAllItems().Length == 0) ConsolePlus.WriteLine("There are no items you can take in this room", ConsoleColor.Red);
+        else
+        {
+            string[] namesOfItems = Map.CurrentLocation.GetAllItems().Select(n => n.Name.ToUpper()).ToArray();
+            int itemToTake = ControlInterface.ListOptions("Take which item?", namesOfItems);
+
+            if(itemToTake == namesOfItems.Length)
+            {
+                Console.WriteLine(namesOfItems[0]);
+                ConsolePlus.WriteLine("No such item", ConsoleColor.Red);
+                return;
+            }
+            else
+            {
+                Item item = Map.CurrentLocation.GetAllItems()[itemToTake];
+                Inventory.Add(item);
+                Map.CurrentLocation.TakeItem(item);
+                ConsolePlus.WriteLine($"Added {item.Name} to inventory", ConsoleColor.Green);
+            }
+        }
+    }
+
+    // 4 - INVENTORY
+    private void ListInventory()
+    {
+        ConsolePlus.WriteLine("---INVENTORY:---", ConsoleColor.Cyan);
+        foreach(string item in Inventory.GetAllItems())
+        {
+            ConsolePlus.WriteLine(item, ConsoleColor.Green);
+        }
     }
 
     // 8 - HELP
