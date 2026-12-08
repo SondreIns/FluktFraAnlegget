@@ -54,13 +54,16 @@ public class Game
             case 2:
                 Move();
                 break;
+            case 8:
+                Help();
+                break;
 
             case 9:
                 _isRunning = false;
                 break;
         }
     }
-
+    // 1 - LOOK
     private void DescribeRoom()
     {
         string[] description = Map.CurrentLocation.GetRoomDescription();
@@ -103,5 +106,21 @@ public class Game
             }
         }
         
+    }
+
+    // 8 - HELP
+    // Alternerar fargar for lett visuell separasjon mellom kommandoane
+    private void Help()
+    {
+        ConsolePlus.WriteLine("Full list of commands:", ConsoleColor.Yellow);
+        ConsolePlus.WriteLine("- LOOK", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- MOVE", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- TAKE", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- INVENTORY", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- USE", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- SAVE", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- LOAD", ConsoleColor.Green);
+        ConsolePlus.WriteLine("- HELP", ConsoleColor.Cyan);
+        ConsolePlus.WriteLine("- QUIT", ConsoleColor.Green);
     }
 }
