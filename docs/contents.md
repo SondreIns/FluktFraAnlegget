@@ -5,7 +5,6 @@
 - entry hall (exit)
 
 **items**
-- a note with hints, player starts with this
 - key to generator room
 - keycard to entry hall
 - a rock or something in storage, for breaking glass

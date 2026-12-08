@@ -7,7 +7,7 @@ public class Location
 {
     public string Name { get; }
     public string Description { get; private set; }
-    public string? LockedMessage { get; private set; }
+    public string LockedMessage { get; private set; } = string.Empty;
     public int ItemIdToUnlock { get; private set; }
 
     private List<Item> _itemsInRoom;

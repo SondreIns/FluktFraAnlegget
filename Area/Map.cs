@@ -15,7 +15,8 @@ public class Map
             new Location("Storage", "A sparsely lit room covered in cardboard boxes and various papers. Shelves line the walls, mostly empty exept for the occasional box",
             [new Item("Rock", "A loose rock, once a part of the surrounding wall.", 0)]),
             // Lobby ID 1
-            new Location("Lobby", "dummy description"),
+            new Location("Lobby", "The main lobby of the structure, a mostly empty room serving as a crossroads to other sectors",
+            [new Item("KeyCard", "A faded keycard", 2)]),
             // Generator room ID 2
             new Location("Generator room", "scrediption"),
             // Laboratory room ID 3
@@ -35,7 +36,8 @@ public class Map
         _locations[1].SetConnections(new Dictionary<Location, bool>()
         {
             {_locations[0], true},
-            {_locations[2], false}
+            {_locations[2], false},
+            {_locations[3], true}
         });
         
         // Connections for generator room: lobby ( id 1)
@@ -50,7 +52,12 @@ public class Map
             {_locations[1], true},
             {_locations[4], false}
         });
-        _locations[3].SetLock("The lock appears to be old and rusted", 0);
+
+        _locations[4].SetConnections(new Dictionary<Location, bool>()
+        {
+            {_locations[3], true}
+        });
+        _locations[4].SetLock("The lock appears to be old and rusted", 0);
 
         // Sett current location til startrommet
         CurrentLocation = _locations[0];

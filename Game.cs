@@ -61,6 +61,9 @@ public class Game
             case 4:
                 ListInventory();
                 break;
+            case 5:
+                UseItem();
+                break;
             case 8:
                 Help();
                 break;
@@ -105,6 +108,7 @@ public class Game
                 if(Map.CurrentLocation.Connections[location] == false)
                 {
                     ConsolePlus.WriteLine("The door is locked in some way", ConsoleColor.Red);
+                    ConsolePlus.WriteLine(location.LockedMessage, ConsoleColor.Magenta);
                 }
                 else
                 {
@@ -147,6 +151,15 @@ public class Game
         foreach(string item in Inventory.GetAllItems())
         {
             ConsolePlus.WriteLine(item, ConsoleColor.Green);
+        }
+    }
+
+    // 5 - USE
+    private void UseItem()
+    {
+        if(Inventory.GetAllItems().Length == 0)
+        {
+            ConsolePlus.WriteLine("You have no items you can use", ConsoleColor.Red);
         }
     }
 
