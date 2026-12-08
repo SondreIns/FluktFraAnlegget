@@ -1,3 +1,6 @@
+using System.Collections;
+using FluktFraAnlegget.Items;
+
 namespace FluktFraAnlegget.Interface;
 
 public static class ControlInterface
@@ -42,9 +45,12 @@ public static class ControlInterface
         ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);
         for (int i = 0; i < choices.Length; i++)
         {
-            Console.WriteLine(choices[i]);
+            ConsolePlus.WriteLine("- " + choices[i], ConsoleColor.White);
         }
 
-        return 0;
+        string? input = ConsolePlus.ReadLine(ConsoleColor.Yellow);
+        if(choices.Contains(input.ToUpper())) return choices.IndexOf(input.ToUpper());
+
+        return choices.Length;
     }
 }

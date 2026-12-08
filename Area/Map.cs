@@ -55,4 +55,9 @@ public class Map
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
     }
+
+    public void Move(Location location)
+    {
+        CurrentLocation = location;
+    }
 }
