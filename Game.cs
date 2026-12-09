@@ -102,14 +102,14 @@ public class Game
     private void Move()
     {
         List<string> places = new();
-        foreach (Location location in Map.CurrentLocation.Connections.Keys)
+        foreach (Location location in Map.CurrentLocation.Connections)
         {
             places.Add(location.Name.ToUpper());
         }
 
         int choice = ControlInterface.ListOptions("Move to where?", places.ToArray());
 
-        foreach(Location location in Map.CurrentLocation.Connections.Keys)
+        foreach(Location location in Map.CurrentLocation.Connections)
         {
             // Størrelsen på array vert returnert dersom valget ikkje eksisterar, dermed har spelaren skrive noko feil så me returnerar
             if(choice == places.Count)
@@ -121,7 +121,7 @@ public class Game
             // Ellers sjekk om døra er låst eller ikje
             if(location.Name.ToUpper().Equals(places[choice]))
             {
-                if(Map.CurrentLocation.Connections[location] == false)
+                if(location.IsLocked)
                 {
                     ConsolePlus.WriteLine("The door is locked in some way", ConsoleColor.Red);
                     ConsolePlus.WriteLine(location.LockedMessage, ConsoleColor.Magenta);
@@ -217,7 +217,7 @@ public class Game
         {
 
             List<string> places = new();
-            foreach (Location location in Map.CurrentLocation.Connections.Keys)
+            foreach (Location location in Map.CurrentLocation.Connections)
             {
                 places.Add(location.Name.ToUpper());
             }
@@ -228,7 +228,7 @@ public class Game
             }
             else
             {
-                List<Location> locations = Map.CurrentLocation.Connections.Keys.ToList();
+                List<Location> locations = Map.CurrentLocation.Connections.ToList();
                 if(locations[useOnWhat].ItemIdToUnlock == Inventory.GetItem(itemToUse).ItemID)
                 {
                     // Power toggle latskap her og
@@ -238,7 +238,7 @@ public class Game
                         {
 
                             ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
-                            Map.CurrentLocation.Connections[locations[useOnWhat]] = true;
+                            locations[useOnWhat].IsLocked = false;
                             Inventory.Remove(Inventory.GetItem(itemToUse));
                             return;
                         }
@@ -250,7 +250,7 @@ public class Game
                     }
 
                     ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
-                    Map.CurrentLocation.Connections[locations[useOnWhat]] = true;
+                    locations[useOnWhat].IsLocked = false;
                     Inventory.Remove(Inventory.GetItem(itemToUse));
                 }
                 else
