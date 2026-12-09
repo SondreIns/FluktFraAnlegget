@@ -10,27 +10,7 @@ public class Map
 
     public Map()
     {
-        _locations = [
-             // Storage ID 0
-            new Location("Storage", "A sparsely lit room covered in cardboard boxes and various papers. Shelves line the walls, mostly empty exept for the occasional box",
-            [new Item("Rock", "A loose rock, once a part of the surrounding wall.", 1, true)], false),
-            // Lobby ID 1
-            new Location("Lobby", "The main lobby of the structure, a mostly empty room serving as a crossroads to other sectors", false),
-            // Generator room ID 2
-            new Location("Generator room", "A room with a generator and a power toggle for said generator",
-            [new Item("Power toggle", "A power toggle", 4, false)], true),
-            // Laboratory room ID 3
-            new Location("Laboratory", "A derelict lab, littered with overturned tables and glass beakers",
-            [new Item("KeyCard", "A faded keycard", 3, true)], false),
-            // Closet room ID 4
-            new Location("Supply closet", "A cramped supply closet, seemingly raided",
-            [new Item("Key", "An old and rusted key.", 2, true)], true),
-            // Entry hall ID 5
-            new Location("Entry hall", "The entry hall. The exit is in sight!", true)
-            ];
-
-        SetupConnections();
-
+        InitializeLocations();
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
 
@@ -49,12 +29,38 @@ public class Map
     // Lastar inn data om locations, endrar på dei slik at det matchar med lagra data
     public void LoadData(List<Location> locations, string currentLocation)
     {
-        for(int i = 0; i < _locations.Count; i++)
+        InitializeLocations();
+        
+        for (int i = 0; i < _locations.Count; i++)
         {
             _locations[i].LoadRoomData(locations[i]);
         }
 
         CurrentLocation = _locations.First(n => n.Name.Equals(currentLocation));
+    }
+
+    private void InitializeLocations()
+    {
+        _locations = [
+            // Storage ID 0
+            new Location("Storage", "A sparsely lit room covered in cardboard boxes and various papers. Shelves line the walls, mostly empty exept for the occasional box",
+            [new Item("Rock", "A loose rock, once a part of the surrounding wall.", 1, true)], false),
+            // Lobby ID 1
+            new Location("Lobby", "The main lobby of the structure, a mostly empty room serving as a crossroads to other sectors", false),
+            // Generator room ID 2
+            new Location("Generator room", "A room with a generator and a power toggle for said generator",
+            [new Item("Power toggle", "A power toggle", 4, false)], true),
+            // Laboratory room ID 3
+            new Location("Laboratory", "A derelict lab, littered with overturned tables and glass beakers",
+            [new Item("KeyCard", "A faded keycard", 3, true)], false),
+            // Closet room ID 4
+            new Location("Supply closet", "A cramped supply closet, seemingly raided",
+            [new Item("Key", "An old and rusted key.", 2, true)], true),
+            // Entry hall ID 5
+            new Location("Entry hall", "The entry hall. The exit is in sight!", true)
+            ];
+
+        SetupConnections();
     }
 
     // Originalt var alt i constructor, flytta til metode slik at den kan brukast igjen når data vert lasta
