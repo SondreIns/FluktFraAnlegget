@@ -78,9 +78,10 @@ public class Serializer
         bool powered = locationData[1].Equals("True");
         bool itemsTaken = locationData[2].Equals("True");
 
-        Location result = new Location(string.Empty, string.Empty, isLocked);
+        Location result = new Location(string.Empty, string.Empty, [new Item("", "", 0, false)], isLocked);
         result.IsLocked = isLocked;
         result.Powered = powered;
+        if(itemsTaken) result.ClearItem();
 
         return result;
     }

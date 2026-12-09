@@ -1,9 +1,0 @@
-Storage$$$$$$$$$$
-False|True|True
-False|True|True
-True|True|False
-False|True|False
-True|True|False
-True|False|True
-$$$$$$$$$$
-Rock|A loose rock, once a part of the surrounding wall.|1

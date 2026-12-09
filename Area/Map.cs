@@ -49,7 +49,7 @@ public class Map
     // Lastar inn data om locations, endrar på dei slik at det matchar med lagra data
     public void LoadData(List<Location> locations, string currentLocation)
     {
-        for(int i = 1; i < _locations.Count; i++)
+        for(int i = 0; i < _locations.Count; i++)
         {
             _locations[i].LoadRoomData(locations[i]);
         }
