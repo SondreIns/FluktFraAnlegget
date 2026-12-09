@@ -82,7 +82,6 @@ public class Game
             case 8:
                 ControlInterface.ListAllCommands();
                 break;
-
             case 9:
                 _isRunning = false;
                 break;
@@ -190,14 +189,12 @@ public class Game
         }
 
         List<string> itemsInInventory = new();
-
         foreach (Item item in Inventory.GetAllItems())
         {
             itemsInInventory.Add(item.Name.ToUpper());
         }
 
         int itemToUse = ControlInterface.ListOptions("Use which item?", itemsInInventory.ToArray());
-
         if (itemToUse == itemsInInventory.Count)
         {
             ConsolePlus.WriteLine("No such item", ConsoleColor.Red);

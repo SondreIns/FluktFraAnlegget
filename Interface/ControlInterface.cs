@@ -56,5 +56,7 @@ public static class ControlInterface
         ConsolePlus.WriteLine("- LOAD", ConsoleColor.Green);
         ConsolePlus.WriteLine("- HELP", ConsoleColor.Cyan);
         ConsolePlus.WriteLine("- QUIT", ConsoleColor.Green);
+        Console.WriteLine();
+        ConsolePlus.WriteLine("Tip - Commands are not case sensitive!", ConsoleColor.Magenta);
     }
 }

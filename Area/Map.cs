@@ -11,6 +11,7 @@ public class Map
     public Map()
     {
         InitializeLocations();
+
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
 
@@ -30,7 +31,7 @@ public class Map
     public void LoadData(List<Location> locations, string currentLocation)
     {
         InitializeLocations();
-        
+
         for (int i = 0; i < _locations.Count; i++)
         {
             _locations[i].LoadRoomData(locations[i]);
@@ -39,6 +40,8 @@ public class Map
         CurrentLocation = _locations.First(n => n.Name.Equals(currentLocation));
     }
 
+
+    // Originalt var både initializelocations og setupconnections i constructor, lagde separate metodar slik at dei kan brukast igjen når data vert lasta
     private void InitializeLocations()
     {
         _locations = [
@@ -63,7 +66,6 @@ public class Map
         SetupConnections();
     }
 
-    // Originalt var alt i constructor, flytta til metode slik at den kan brukast igjen når data vert lasta
     private void SetupConnections()
     {
         // [0] STORAGE: Lobby(id 1)
