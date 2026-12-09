@@ -25,8 +25,19 @@ public class Serializer
 
     private string[] SerializeData(Game game)
     {
-        Map mapData = DataTracker.GetMapData();
+        Location currentLocation = DataTracker.GetMapData().CurrentLocation;
+        List<Location> locationData = DataTracker.GetLocationData();
+        List<string> mapData = new();
+
+
+
+        
 
         return [];
     }
+
+    // private string ParseLocationData(Location location)
+    // {
+    //     string data = $"{location.ItemIdToUnlock}|{location.Powered}";
+    // }
 }

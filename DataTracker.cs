@@ -18,11 +18,15 @@ public static class DataTracker
         _inventory = new Inventory();
     }
 
-    public static void Add(Map map, List<Location> locations) => _map = map;
-    //public static void Add(Location location) =>  _locations.Add(location);
+    public static void Add(Map map, List<Location> locations)
+    {
+        _map = map;
+        _locations = locations;
+    } 
     public static void Add(Inventory inventory) => _inventory = inventory;
 
     public static Map GetMapData() => _map;
+    public static List<Location> GetLocationData() => _locations;
     public static Inventory GetInventoryData() => _inventory;
 
 }

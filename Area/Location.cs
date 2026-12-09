@@ -10,31 +10,35 @@ public class Location
     public string LockedMessage { get; private set; } = string.Empty;
     public int ItemIdToUnlock { get; private set; }
     public bool Powered { get; set; } = true;
+    public bool ItemsTaken => _itemsInRoom.Count == 0;
+    public bool IsLocked { get; set; }
 
     private List<Item> _itemsInRoom;
-    public Dictionary<Location, bool> Connections { get; private set; }
+    public List<Location> Connections { get; private set; }
     
-    public Location(string name, string description, Item[] itemsInRoom)
+    public Location(string name, string description, Item[] itemsInRoom, bool isLocked)
     {
         Name = name;
         Description = description;
         Connections = new();
         _itemsInRoom = itemsInRoom.ToList();
-        //DataTracker.Add(this);
+        IsLocked = isLocked;
     }
 
-    public Location(string name, string description)
+    public Location(string name, string description, bool isLocked)
     {
         Name = name;
         Description = description;
         Connections = new();
         _itemsInRoom = new();
+        IsLocked = isLocked;
     }
 
     // bool indikerar om dette rommet er låst eller ikkje
-    public void SetConnections(Dictionary<Location, bool> connections)
+    public void SetConnections(List<Location> connections)
     {
         Connections = connections;
+
     }
 
     // Indikerar kva objet som trengst for å opna ei dør, samt ein beskrivelse av døra for hint
@@ -62,7 +66,7 @@ public class Location
 
         string numDoors = Connections.Count == 1 ? "One door can be found in this room:" : "A few doors can be found in this room:";
 
-        foreach(Location room in Connections.Keys)
+        foreach(Location room in Connections)
         {
             numDoors += $"\nA door marked {room.Name}";
         }
