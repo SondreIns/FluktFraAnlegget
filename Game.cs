@@ -31,6 +31,12 @@ public class Game
         Run();
     }
 
+    private void LoadData(Map map)
+    {
+        Map = map;
+        Run();
+    }
+
     private void Run()
     {
         while(_isRunning)
@@ -74,11 +80,10 @@ public class Game
                 UseItem();
                 break;
             case 6:
-                _serializer.Save(this);
+                _serializer.Save();
                 break;
             case 7:
-                if(_serializer.Load(this))
-                    _isRunning = false;
+                _serializer.Load(this);
                 break;
             case 8:
                 ControlInterface.ListAllCommands();

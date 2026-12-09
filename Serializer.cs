@@ -9,20 +9,33 @@ public class Serializer
     private const string PATH = "save.txt";
     private const string DATA_SPLITTER = "$$$$$$$$$$";
 
-    public void Save(Game game)
+    public void Save()
     {
-        
+        File.WriteAllLines(PATH, SerializeData());
     }
 
-    public bool Load(Game game)
+    public void Load(Game game)
     {
         if(!File.Exists(PATH))
         {
             ConsolePlus.WriteLine("No saved file found", ConsoleColor.Red);
-            return false;
+            return;
         }
 
-        return true;
+        string fullData = File.ReadAllText(PATH);
+        string[] splitData = fullData.Split(DATA_SPLITTER);
+
+        List<Location> locations = CreateAllLocations(splitData[0]);
+        Location currentLocation = locations[0];
+        locations.RemoveAt(0);
+        game.Map.LoadData(currentLocation, locations);
+
+        if(!splitData[1].Equals(string.Empty))
+        {
+            List<Item> items = CreateAllitems(splitData[1]);
+            game.Inventory.LoadInventory(items);
+        }
+
     }
 
     private string[] SerializeData()
@@ -45,17 +58,67 @@ public class Serializer
         }
 
         List<string> result = [.. mapData, DATA_SPLITTER, .. itemData];
-        
+
         return result.ToArray();
     }
 
     private string ParseLocationData(Location location)
     {
-        return $"{location.ItemIdToUnlock}|{location.IsLocked}|{location.Powered}|{location.ItemsTaken}";
+        return $"{location.IsLocked}|{location.Powered}|{location.ItemsTaken}";
     }
 
     private string ParseItemData(Item item)
     {
-        return $"{item.Name}|{item.Description}|{item.ItemID}|{item.CanPickup}";
+        return $"{item.Name}|{item.Description}|{item.ItemID}";
+    }
+
+    private Location CreateLocationObject(string inputData)
+    {
+        string[] locationData = inputData.Split('|');
+        bool isLocked = locationData[0].Equals("True");
+        bool powered = locationData[1].Equals("True");
+        bool itemsTaken = locationData[2].Equals("True");
+
+        Location result = new Location(string.Empty, string.Empty, isLocked);
+        result.IsLocked = isLocked;
+        result.Powered = powered;
+        if(itemsTaken) result.ClearItem();
+
+        return result;
+    }
+
+    private Item CreateItemObject(string inputData)
+    {
+        string[] itemData = inputData.Split('|');
+        string name = itemData[0];
+        string description = itemData[1];
+        int itemID = int.Parse(itemData[2]);
+
+        return new Item(name, description, itemID, false);
+    }
+
+    // To nesten identiske metodar her, burde bruka funcs for å gjera det om til 1 metode
+    private List<Location> CreateAllLocations(string inputData)
+    {
+        List<Location> locations = new();
+        string[] locationData = inputData.Split(Environment.NewLine);
+        foreach (string item in locationData)
+        {
+            locations.Add(CreateLocationObject(item));
+        }
+
+        return locations;
+    }
+
+    private List<Item> CreateAllitems(string inputData)
+    {
+        List<Item> items = new();
+        string[] itemData = inputData.Split(Environment.NewLine);
+        foreach(string item in itemData)
+        {
+            items.Add(CreateItemObject(item));
+        }
+
+        return items;
     }
 }

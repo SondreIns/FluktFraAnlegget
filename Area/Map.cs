@@ -46,9 +46,13 @@ public class Map
     // Hent exit, både for å sjekka om den har straum eller ikkje, samt for å sjekka om spelaren har vunne
     public Location GetExit() => _locations.First(l => l.Name.Equals("Entry hall"));
 
+    // Lastar inn data om locations, endrar på dei slik at det matchar med lagra data
     public void LoadData(Location currentLocation, List<Location> locations)
     {
-        _locations = locations;
+        for(int i = 0; i < _locations.Count; i++)
+        {
+            _locations[i].LoadRoomData(locations[i]);
+        }
         CurrentLocation = currentLocation;
     }
 

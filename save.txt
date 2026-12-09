@@ -1,0 +1,9 @@
+False|True|True
+False|True|True
+False|True|True
+True|True|False
+False|True|False
+False|True|True
+True|False|True
+$$$$$$$$$$
+Key|An old and rusted key.|2

@@ -85,4 +85,13 @@ public class Location
 
     // Fjernar items fullstendig
     public void ClearItem() => _itemsInRoom = new();
+
+    // Var lettare å kopiera relevant data og endra på det enn å laga nytt objekt, då nytt objekt ville ført til mykje meir dataserialisering, samt mykje endring
+    // i objektoppsett
+    public void LoadRoomData(Location location)
+    {
+        Powered = location.Powered;
+        IsLocked = location.IsLocked;
+        if(location.ItemsTaken) ClearItem();
+    }
 }

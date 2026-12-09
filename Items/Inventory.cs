@@ -27,4 +27,6 @@ public class Inventory
     }
 
     public Item GetItem(int index) => _items[index];
+
+    public void LoadInventory(List<Item> loadedInventory) => _items = loadedInventory;
 }
