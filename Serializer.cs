@@ -1,3 +1,4 @@
+using FluktFraAnlegget.Area;
 using FluktFraAnlegget.Interface;
 
 namespace FluktFraAnlegget;
@@ -24,13 +25,8 @@ public class Serializer
 
     private string[] SerializeData(Game game)
     {
-        /*
-        Treng følgande data:
-        -current location
-        -items in inventory
-        -items removed from rooms
-        - door status
-        */
+        Map mapData = DataTracker.GetMapData();
+
         return [];
     }
 }

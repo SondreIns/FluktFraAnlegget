@@ -7,6 +7,7 @@ public class Inventory
     public Inventory()
     {
         _items = new List<Item>();
+        DataTracker.Add(this);
     }
 
     public void Add(Item item) => _items.Add(item);

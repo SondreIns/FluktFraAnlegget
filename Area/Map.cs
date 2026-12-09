@@ -76,6 +76,8 @@ public class Map
 
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
+
+        DataTracker.Add(this, _locations);
     }
 
     public void LoadState(List<Location> locations)
@@ -91,4 +93,10 @@ public class Map
 
     // Hent exit, både for å sjekka om den har straum eller ikkje, samt for å sjekka om spelaren har vunne
     public Location GetExit() => _locations.First(l => l.Name.Equals("Entry hall"));
+
+    public void LoadData(Map map, List<Location> locations)
+    {
+        _locations = locations;
+        CurrentLocation = map.CurrentLocation;
+    }
 }

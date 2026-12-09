@@ -20,6 +20,7 @@ public class Location
         Description = description;
         Connections = new();
         _itemsInRoom = itemsInRoom.ToList();
+        //DataTracker.Add(this);
     }
 
     public Location(string name, string description)
@@ -75,6 +76,9 @@ public class Location
         return [];
     }
 
-    // Fjernar gjenstand frå rommet
+    // Fjernar gjenstand frå rommet. Unødvendig å presisera når det kun er 1 gjenstand per rom, men det gjer det vanskelegare å sletta item med eit uhell
     public void TakeItem(Item item) => _itemsInRoom.Remove(item);
+
+    // Fjernar items fullstendig
+    public void ClearItem() => _itemsInRoom = new();
 }
