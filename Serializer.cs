@@ -9,11 +9,15 @@ public class Serializer
     private const string PATH = "save.txt";
     private const string DATA_SPLITTER = "$$$$$$$$$$";
 
+    // Lagrar data i ei tekstfil.
+    // ein kan lett jukse eller øydlegge for seg sjølv med å endre på save.txt
     public void Save()
     {
         File.WriteAllLines(PATH, SerializeData());
+        ConsolePlus.WriteLine("Game saved!", ConsoleColor.Green);
     }
 
+    // Lastar inn lagra data. Item objekter vert lagd på nytt, medan location data vert berre oppdatert
     public void Load(Game game)
     {
         if(!File.Exists(PATH))
@@ -35,6 +39,7 @@ public class Serializer
             game.Inventory.LoadInventory(items);
         }
 
+        ConsolePlus.WriteLine("Game loaded!", ConsoleColor.Green);
     }
 
     private string[] SerializeData()
@@ -96,7 +101,10 @@ public class Serializer
         return new Item(name, description, itemID, false);
     }
 
-    // To nesten identiske metodar her, burde bruka funcs for å gjera det om til 1 metode
+    // To nesten identiske metodar her
+    // Føler eg burde kunne gjere det om til 1 metode med funcs/delegates
+    // men eg slit med å få det til.
+    // Kan bruke List<object> men hovudproblemet er createlocationobject/createitemobject
     private List<Location> CreateAllLocations(string inputData)
     {
         List<Location> locations = new();
@@ -121,5 +129,29 @@ public class Serializer
         }
 
         return items;
+    }
+
+    // Dette er det beste eg har kome fram til ang. å gjere dei to forrige metodane om til ein metode
+    // men eg synest ikkje det er spesielt mykje betre.
+    // Lett å gjere noko feil dersom ein referer til object baseklassen...
+    // Denne kan også kun ta to typar pga. bool input, som er litt lite
+    // og vist eg ville ha fleir, måtte eg ha endra på metoden kvar gong
+    private List<object> CreateAll(string inputData, bool isLocation)
+    {
+        List<object> result = new();
+        string[] data = inputData.Split(Environment.NewLine);
+
+        foreach(string item in data)
+        {
+            if(isLocation)
+            {
+                result.Add(CreateLocationObject(item));
+            }
+            else
+            {
+                result.Add(CreateItemObject(item));
+            }
+        }
+        return result;
     }
 }

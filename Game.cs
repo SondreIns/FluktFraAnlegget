@@ -33,7 +33,7 @@ public class Game
 
     private void Run()
     {
-        while(_isRunning)
+        while (_isRunning)
         {
             Console.WriteLine();
             int choice = ControlInterface.GetChoiceInput($"You are currently in {Map.CurrentLocation.Name}. What will you do?");
@@ -42,18 +42,18 @@ public class Game
             if (Map.CurrentLocation == Map.GetExit())
             {
                 _isRunning = false;
-                Console.WriteLine("winner winenr wieinr erni");
-
+                Win();
             }
         }
 
-        ConsolePlus.WriteLine("DEBUG RUN END", ConsoleColor.Magenta);
+        ConsolePlus.WriteLine("Press any key to exit", ConsoleColor.Magenta);
+        Console.ReadKey();
     }
 
     // Evaluerar returnert valg og kallar riktig metode
     private void EvaluateChoice(int choice)
     {
-        switch(choice)
+        switch (choice)
         {
             case 0:
                 ConsolePlus.WriteLine("Command not recognized", ConsoleColor.Red);
@@ -108,19 +108,18 @@ public class Game
 
         int choice = ControlInterface.ListOptions("Move to where?", places.ToArray());
 
-        foreach(Location location in Map.CurrentLocation.Connections)
+        foreach (Location location in Map.CurrentLocation.Connections)
         {
-            // Størrelsen på array vert returnert dersom valget ikkje eksisterar, dermed har spelaren skrive noko feil så me returnerar
-            if(choice == places.Count)
+            if (choice == places.Count)
             {
                 ConsolePlus.WriteLine("Place not recognized", ConsoleColor.Red);
                 return;
             }
 
             // Ellers sjekk om døra er låst eller ikje
-            if(location.Name.ToUpper().Equals(places[choice]))
+            if (location.Name.ToUpper().Equals(places[choice]))
             {
-                if(location.IsLocked)
+                if (location.IsLocked)
                 {
                     ConsolePlus.WriteLine("The door is locked in some way", ConsoleColor.Red);
                     ConsolePlus.WriteLine(location.LockedMessage, ConsoleColor.Magenta);
@@ -137,13 +136,13 @@ public class Game
     // Brukar svært mykje ToUpper() for verifisering av input (slik at det er case-insensitive). Burde tenka på ein betre verifiseringsmåte
     private void PickupItem()
     {
-        if(Map.CurrentLocation.GetAllItems().Length == 0) ConsolePlus.WriteLine("There are no items you can take in this room", ConsoleColor.Red);
+        if (Map.CurrentLocation.GetAllItems().Length == 0) ConsolePlus.WriteLine("There are no items you can take in this room", ConsoleColor.Red);
         else
         {
             string[] namesOfItems = Map.CurrentLocation.GetAllItems().Select(n => n.Name.ToUpper()).ToArray();
             int itemToTake = ControlInterface.ListOptions("Take which item?", namesOfItems);
 
-            if(itemToTake == namesOfItems.Length)
+            if (itemToTake == namesOfItems.Length)
             {
                 Console.WriteLine(namesOfItems[0]);
                 ConsolePlus.WriteLine("No such item", ConsoleColor.Red);
@@ -152,22 +151,14 @@ public class Game
             else
             {
                 Item item = Map.CurrentLocation.GetAllItems()[itemToTake];
-                if(!item.CanPickup)
-                {
-                    // Svært dum implementering av power toggle, men sidan det er eit eingongstilfelle så går det greit. 
-                    if(Map.GetExit().Powered)
-                    {
-                        ConsolePlus.WriteLine("Power has been turned off", ConsoleColor.Green);
-                        Map.GetExit().Powered = false;
-                        return;
 
-                    }
-                    else
-                    {
-                        ConsolePlus.WriteLine("Power has been turned on", ConsoleColor.Green);
-                        Map.GetExit().Powered = true;
-                        return;
-                    }
+                // Svært dum implementering av power toggle, men sidan det er eit eingongstilfelle så går det greit. 
+                if (!item.CanPickup)
+                {
+                    string onOff = Map.GetExit().Powered ? "off" : "on";
+                    ConsolePlus.WriteLine("Power has been turned " + onOff, ConsoleColor.Green);
+                    Map.GetExit().Powered = !Map.GetExit().Powered;
+                    return;
                 }
                 Inventory.Add(item);
                 Map.CurrentLocation.TakeItem(item);
@@ -180,7 +171,7 @@ public class Game
     private void ListInventory()
     {
         ConsolePlus.WriteLine("-------INVENTORY-------", ConsoleColor.Cyan);
-        foreach(Item item in Inventory.GetAllItems())
+        foreach (Item item in Inventory.GetAllItems())
         {
             ConsolePlus.WriteLine("---" + item.Name + "---", ConsoleColor.Green);
             ConsolePlus.WriteLine("-" + item.Description, ConsoleColor.DarkGreen);
@@ -192,7 +183,7 @@ public class Game
     // begynnar å verte svært mykje koderepetisjon no...
     private void UseItem()
     {
-        if(Inventory.GetAllItems().Length == 0)
+        if (Inventory.GetAllItems().Length == 0)
         {
             ConsolePlus.WriteLine("You have no items you can use", ConsoleColor.Red);
             return;
@@ -207,35 +198,33 @@ public class Game
 
         int itemToUse = ControlInterface.ListOptions("Use which item?", itemsInInventory.ToArray());
 
-        if(itemToUse == itemsInInventory.Count)
+        if (itemToUse == itemsInInventory.Count)
         {
             ConsolePlus.WriteLine("No such item", ConsoleColor.Red);
         }
 
         else
         {
-
             List<string> places = new();
             foreach (Location location in Map.CurrentLocation.Connections)
             {
                 places.Add(location.Name.ToUpper());
             }
             int useOnWhat = ControlInterface.ListOptions($"Use {Inventory.GetAllItems()[itemToUse].Name} on what?", places.ToArray());
-            if(useOnWhat == places.Count)
+            if (useOnWhat == places.Count)
             {
                 ConsolePlus.WriteLine("No such door to use item on", ConsoleColor.Red);
             }
             else
             {
                 List<Location> locations = Map.CurrentLocation.Connections.ToList();
-                if(locations[useOnWhat].ItemIdToUnlock == Inventory.GetItem(itemToUse).ItemID)
+                if (locations[useOnWhat].ItemIdToUnlock == Inventory.GetItem(itemToUse).ItemID)
                 {
                     // Power toggle latskap her og
-                    if(Inventory.GetItem(itemToUse).Name.Equals("KeyCard"))
+                    if (Inventory.GetItem(itemToUse).Name.Equals("KeyCard"))
                     {
-                        if(locations[useOnWhat].Powered)
+                        if (locations[useOnWhat].Powered)
                         {
-
                             ConsolePlus.WriteLine("Door was unlocked!", ConsoleColor.Green);
                             locations[useOnWhat].IsLocked = false;
                             Inventory.Remove(Inventory.GetItem(itemToUse));
@@ -262,6 +251,8 @@ public class Game
 
     private void Win()
     {
-        Console.WriteLine("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
+        ConsolePlus.WriteLine("Congratulations!", ConsoleColor.Yellow);
+        ConsolePlus.WriteLine("In the entry hall, the entry, known in some circles as the exit, becons you outside!", ConsoleColor.Green);
+        ConsolePlus.WriteLine("You have escaped!", ConsoleColor.Cyan);
     }
 }

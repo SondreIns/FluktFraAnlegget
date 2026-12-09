@@ -60,13 +60,13 @@ public class Map
     // Originalt var alt i constructor, flytta til metode slik at den kan brukast igjen når data vert lasta
     private void SetupConnections()
     {
-        // STORAGE: Lobby(id 1)
+        // [0] STORAGE: Lobby(id 1)
         _locations[0].SetConnections(new List<Location>()
         {
             {_locations[1]}
         });
 
-        // LOBBY: Storage(id 0), generator room (id 2), laboratory (id 3)
+        // [1] LOBBY: Storage(id 0), generator room (id 2), laboratory (id 3), entry hall (id 5)
         _locations[1].SetConnections(new List<Location>()
         {
             {_locations[0]},
@@ -75,28 +75,28 @@ public class Map
             {_locations[5]}
         });
 
-        // GENERATOR ROOM: lobby ( id 1)
+        // [2] GENERATOR ROOM: lobby ( id 1)
         _locations[2].SetConnections(new List<Location>()
         {
             {_locations[1]}
         });
         _locations[2].SetLock("A key is needed", 2);
 
-        // LAB: Lobby(id 1), supply closet (id 4)
+        // [3] LAB: Lobby(id 1), supply closet (id 4)
         _locations[3].SetConnections(new List<Location>()
         {
             {_locations[1]},
             {_locations[4]}
         });
 
-        // SUPPLY CLOSET: Laboratory (id 3)
+        // [4] SUPPLY CLOSET: Laboratory (id 3)
         _locations[4].SetConnections(new List<Location>()
         {
             {_locations[3]}
         });
         _locations[4].SetLock("The lock appears to be old and rusted", 1);
 
-        // ENTRY HALL
+        // [5] ENTRY HALL
         _locations[5].SetConnections(new List<Location>()
         {
            {_locations[1]}

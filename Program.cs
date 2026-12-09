@@ -1,6 +1,4 @@
-﻿using FluktFraAnlegget.Interface;
-using FluktFraAnlegget.Area;
-using FluktFraAnlegget.Items;
+﻿using FluktFraAnlegget.Area;
 
 namespace FluktFraAnlegget;
 
@@ -10,8 +8,5 @@ class Program
     {
         Game game = new Game(new Map());
         game.Start();
-
-
-        Console.WriteLine("End of program");
     }
 }

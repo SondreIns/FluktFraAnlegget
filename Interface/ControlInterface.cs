@@ -1,6 +1,3 @@
-using System.Collections;
-using FluktFraAnlegget.Items;
-
 namespace FluktFraAnlegget.Interface;
 
 public static class ControlInterface
@@ -11,35 +8,27 @@ public static class ControlInterface
     {
         ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);
         string input = ConsolePlus.ReadLine(ConsoleColor.White);
-
-        switch (input.ToUpper())
+        
+        // Brukar sjeldent switch statement på denne måten, greit å prøva
+        return input.ToUpper() switch
         {
-            case "LOOK":
-                return 1;
-            case "MOVE":
-                return 2;
-            case "TAKE":
-                return 3;
-            case "INVENTORY":
-                return 4;
-            case "USE":
-                return 5;
-            case "SAVE":
-                return 6;
-            case "LOAD":
-                return 7;
-            case "HELP":
-                return 8;
-            case "QUIT":
-                return 9;
-            default:
-                return 0;
-        }
+            "LOOK" => 1,
+            "MOVE" => 2,
+            "TAKE" => 3,
+            "INVENTORY" => 4,
+            "USE" => 5,
+            "SAVE" => 6,
+            "LOAD" => 7,
+            "HELP" => 8,
+            "QUIT" => 9,
+            _ => 0,
+        };
 
         // 0 = invalid command
     }
 
     // vert brukt til å liste både ting ein kan plukka opp (take), ka ein kan bruka ting på (use), og kor ein kan gå (move)
+    // Størrelsen på array vert returnert dersom valget ikkje eksisterar, ein lett måte å kontrollere kva som skjer om spelaren skriv noko feil
     public static int ListOptions(string inputDescription, string[] choices)
     {
         ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);

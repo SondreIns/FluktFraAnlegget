@@ -1,4 +1,3 @@
-using FluktFraAnlegget.Interface;
 using FluktFraAnlegget.Items;
 
 namespace FluktFraAnlegget.Area;
