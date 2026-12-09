@@ -47,13 +47,14 @@ public class Map
     public Location GetExit() => _locations.First(l => l.Name.Equals("Entry hall"));
 
     // Lastar inn data om locations, endrar på dei slik at det matchar med lagra data
-    public void LoadData(Location currentLocation, List<Location> locations)
+    public void LoadData(List<Location> locations, string currentLocation)
     {
-        for(int i = 0; i < _locations.Count; i++)
+        for(int i = 1; i < _locations.Count; i++)
         {
             _locations[i].LoadRoomData(locations[i]);
         }
-        CurrentLocation = currentLocation;
+
+        CurrentLocation = _locations.First(n => n.Name.Equals(currentLocation));
     }
 
     // Originalt var alt i constructor, flytta til metode slik at den kan brukast igjen når data vert lasta

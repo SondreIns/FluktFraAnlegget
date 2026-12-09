@@ -31,12 +31,6 @@ public class Game
         Run();
     }
 
-    private void LoadData(Map map)
-    {
-        Map = map;
-        Run();
-    }
-
     private void Run()
     {
         while(_isRunning)

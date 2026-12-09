@@ -25,14 +25,13 @@ public class Serializer
         string fullData = File.ReadAllText(PATH);
         string[] splitData = fullData.Split(DATA_SPLITTER);
 
-        List<Location> locations = CreateAllLocations(splitData[0]);
-        Location currentLocation = locations[0];
-        locations.RemoveAt(0);
-        game.Map.LoadData(currentLocation, locations);
+        string currentLocationName = splitData[0];
+        List<Location> locations = CreateAllLocations(splitData[1]);
+        game.Map.LoadData(locations, currentLocationName);
 
-        if(!splitData[1].Equals(string.Empty))
+        if(!splitData[2].Equals(string.Empty))
         {
-            List<Item> items = CreateAllitems(splitData[1]);
+            List<Item> items = CreateAllitems(splitData[2]);
             game.Inventory.LoadInventory(items);
         }
 
@@ -40,12 +39,12 @@ public class Serializer
 
     private string[] SerializeData()
     {
-        Location currentLocation = DataTracker.GetMapData().CurrentLocation;
+        string currentLocation = DataTracker.GetMapData().CurrentLocation.Name;
         List<Location> locationData = DataTracker.GetLocationData();
         List<Item> inventory = DataTracker.GetInventoryData().GetAllItems().ToList();
 
         List<string> mapData = new();
-        mapData.Add(ParseLocationData(currentLocation));
+        mapData.Add(currentLocation +  DATA_SPLITTER);
         foreach(Location location in locationData)
         {
             mapData.Add(ParseLocationData(location));
@@ -74,7 +73,7 @@ public class Serializer
 
     private Location CreateLocationObject(string inputData)
     {
-        string[] locationData = inputData.Split('|');
+        string[] locationData = inputData.Split("|");
         bool isLocked = locationData[0].Equals("True");
         bool powered = locationData[1].Equals("True");
         bool itemsTaken = locationData[2].Equals("True");
@@ -82,7 +81,6 @@ public class Serializer
         Location result = new Location(string.Empty, string.Empty, isLocked);
         result.IsLocked = isLocked;
         result.Powered = powered;
-        if(itemsTaken) result.ClearItem();
 
         return result;
     }
@@ -104,6 +102,7 @@ public class Serializer
         string[] locationData = inputData.Split(Environment.NewLine);
         foreach (string item in locationData)
         {
+            if(item.Equals(string.Empty)) continue;
             locations.Add(CreateLocationObject(item));
         }
 
@@ -116,6 +115,7 @@ public class Serializer
         string[] itemData = inputData.Split(Environment.NewLine);
         foreach(string item in itemData)
         {
+            if(item.Equals(string.Empty)) continue;
             items.Add(CreateItemObject(item));
         }
 
