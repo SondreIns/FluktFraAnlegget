@@ -10,7 +10,6 @@ public class Serializer
     private const string DATA_SPLITTER = "$$$$$$$$$$";
 
     // Lagrar data i ei tekstfil.
-    // ein kan lett jukse eller øydlegge for seg sjølv med å endre på save.txt
     public void Save()
     {
         File.WriteAllLines(PATH, SerializeData());
@@ -42,6 +41,7 @@ public class Serializer
         ConsolePlus.WriteLine("Game loaded!", ConsoleColor.Green);
     }
 
+    // Hentar all data og gjer det om til eit stringArray som kan lagrast som tekst
     private string[] SerializeData()
     {
         string currentLocation = DataTracker.GetMapData().CurrentLocation.Name;
@@ -62,7 +62,6 @@ public class Serializer
         }
 
         List<string> result = [.. mapData, DATA_SPLITTER, .. itemData];
-
         return result.ToArray();
     }
 
@@ -83,10 +82,12 @@ public class Serializer
         bool powered = locationData[1].Equals("True");
         bool itemsTaken = locationData[2].Equals("True");
 
-        Location result = new Location(string.Empty, string.Empty, [new Item("", "", 0, false)], isLocked);
-        result.IsLocked = isLocked;
-        result.Powered = powered;
-        if(itemsTaken) result.ClearItem();
+        Location result = new Location(string.Empty, string.Empty, [new Item("", "", 0, false)], isLocked)
+        {
+            IsLocked = isLocked,
+            Powered = powered
+        };
+        if (itemsTaken) result.ClearItem();
 
         return result;
     }

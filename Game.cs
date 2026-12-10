@@ -10,7 +10,6 @@ public class Game
     public Inventory Inventory { get; private set; }
 
     private readonly Serializer _serializer;
-
     private bool _isRunning = true;
 
     public Game(Map map)

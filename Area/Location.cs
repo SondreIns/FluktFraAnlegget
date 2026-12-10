@@ -37,7 +37,6 @@ public class Location
     public void SetConnections(List<Location> connections)
     {
         Connections = connections;
-
     }
 
     // Indikerar kva objet som trengst for å opna ei dør, samt ein beskrivelse av døra for hint

@@ -14,7 +14,6 @@ public class Map
 
         // Sett current location til startrommet
         CurrentLocation = _locations[0];
-
         DataTracker.Add(this, _locations);
     }
 

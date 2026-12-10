@@ -2,8 +2,6 @@ namespace FluktFraAnlegget.Interface;
 
 public static class ControlInterface
 {
-    // statisk klasse for input
-
     public static int GetChoiceInput(string inputDescription)
     {
         ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);
