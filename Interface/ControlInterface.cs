@@ -21,7 +21,6 @@ public static class ControlInterface
             "QUIT" => 9,
             _ => 0,
         };
-
         // 0 = invalid command
     }
 

@@ -13,7 +13,7 @@ public class Inventory
     public void Add(Item item) => _items.Add(item);
     public void Remove(Item item) => _items.Remove(item);
 
-    public string[] GetAllItemNames()
+    public string[] GetAllItemNamesSorted()
     {
         if(_items.Count == 0) 
             return ["No items in inventory"];

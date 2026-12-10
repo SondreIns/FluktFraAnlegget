@@ -5,7 +5,6 @@ namespace FluktFraAnlegget;
 
 // Klasse for å halde styr på data som kan lagrast. Dette er eit alternativ til originalplanen eg hadde, der klassar
 // held styr på sin eigen status. Har ikkje forsøkt denne metoden før, så eg vil prøve
-// Usikker på om Location lista er nødvendig, då map har refe
 public static class DataTracker
 {
     private static Map _map;

@@ -82,7 +82,7 @@ public class Location
     public void TakeItem(Item item) => _itemsInRoom.Remove(item);
 
     // Fjernar items fullstendig
-    public void ClearItem() => _itemsInRoom.Clear();
+    public void ClearItems() => _itemsInRoom.Clear();
 
     // Var lettare å kopiera relevant data og endra på det enn å laga nytt objekt, då nytt objekt ville ført til mykje meir dataserialisering, samt mykje endring
     // i objektoppsett
@@ -90,6 +90,6 @@ public class Location
     {
         Powered = location.Powered;
         IsLocked = location.IsLocked;
-        if(location.ItemsTaken) ClearItem();
+        if(location.ItemsTaken) ClearItems();
     }
 }

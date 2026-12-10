@@ -108,7 +108,7 @@ public class Game
 
         foreach (Location location in Map.CurrentLocation.Connections)
         {
-            if (choice == places.Count)
+            if (choice == places.Count())
             {
                 ConsolePlus.WriteLine("Place not recognized", ConsoleColor.Red);
                 return;
@@ -207,7 +207,7 @@ public class Game
                 places.Add(location.Name.ToUpper());
             }
             int useOnWhat = ControlInterface.ListOptions($"Use {Inventory.GetAllItems()[itemToUse].Name} on what?", places.ToArray());
-            if (useOnWhat == places.Count)
+            if (useOnWhat == places.Count())
             {
                 ConsolePlus.WriteLine("No such door to use item on", ConsoleColor.Red);
             }
@@ -248,7 +248,7 @@ public class Game
     private void Win()
     {
         ConsolePlus.WriteLine("Congratulations!", ConsoleColor.Yellow);
-        ConsolePlus.WriteLine("In the entry hall, the entry, known in some circles as the exit, becons you outside!", ConsoleColor.Green);
+        ConsolePlus.WriteLine("In the entry hall, the entry, known in certain communities as the exit, becons you outside!", ConsoleColor.Green);
         ConsolePlus.WriteLine("You have escaped!", ConsoleColor.Cyan);
     }
 }

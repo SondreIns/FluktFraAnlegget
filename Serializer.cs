@@ -87,7 +87,7 @@ public class Serializer
             IsLocked = isLocked,
             Powered = powered
         };
-        if (itemsTaken) result.ClearItem();
+        if (itemsTaken) result.ClearItems();
 
         return result;
     }
