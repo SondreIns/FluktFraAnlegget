@@ -31,11 +31,12 @@ public static class ControlInterface
         ConsolePlus.WriteLine(inputDescription, ConsoleColor.Yellow);
         for (int i = 0; i < choices.Length; i++)
         {
-            ConsolePlus.WriteLine("- " + choices[i], ConsoleColor.White);
+            ConsolePlus.WriteLine($"{i + 1}) - " + choices[i], ConsoleColor.White);
         }
 
         string? input = ConsolePlus.ReadLine(ConsoleColor.Yellow);
         if (choices.Contains(input.ToUpper())) return choices.IndexOf(input.ToUpper());
+        else if (int.TryParse(input, out int result) && result > 0 && result <= choices.Length) return result - 1;
 
         return choices.Length;
     }

@@ -33,3 +33,5 @@ til å skape så mange nye problemer at eg ofte tenker det hadde vore betre å s
 
 Obs - Refleksjonsnotat vart skrive 10/12, klar til levering. Dersom eg endar opp med å endre på noko mellom levering (10/12) og
 leveringsfrist (13/12) vil eg skrive dette her.
+
+11/12 - liten oppdatering, sjå commit for meir info

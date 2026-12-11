@@ -169,10 +169,9 @@ public class Game
     private void ListInventory()
     {
         ConsolePlus.WriteLine("-------INVENTORY-------", ConsoleColor.Cyan);
-        foreach (Item item in Inventory.GetAllItems())
+        foreach (string item in Inventory.GetAllItemsSorted())
         {
-            ConsolePlus.WriteLine("---" + item.Name + "---", ConsoleColor.Green);
-            ConsolePlus.WriteLine("-" + item.Description, ConsoleColor.DarkGreen);
+            ConsolePlus.WriteLine(item, ConsoleColor.Green);
             Console.WriteLine();
         }
     }
